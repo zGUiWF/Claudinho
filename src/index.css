@@ -1,0 +1,85 @@
+:root {
+  --bg: rgba(20, 20, 22, 0.85);
+  --border: rgba(255, 255, 255, 0.06);
+  --text: #d8d8d8;
+  --muted: #8a8a8a;
+  --cell-on: #4aa3ff;
+  --cell-warn: #ff8a4a;
+  --cell-off: #2a2a2c;
+  --error: #ff6b6b;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; height: 100%; }
+
+body {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: transparent;
+  color: var(--text);
+  user-select: none;
+  overflow: hidden;
+}
+
+.widget {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  margin: 0;
+  padding: 2px 8px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  -webkit-app-region: drag;
+}
+
+.rows {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  line-height: 1;
+}
+
+.label {
+  width: 16px;
+  color: var(--muted);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+.bar {
+  display: flex;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.cell {
+  height: 9px;
+  flex: 1;
+  min-width: 6px;
+  max-width: 10px;
+  border-radius: 1px;
+  background: rgba(255, 255, 255, 0.12);
+  transition: background 200ms ease;
+}
+.cell.on   { background: var(--cell-on); }
+.cell.warn { background: var(--cell-warn); }
+
+.value {
+  color: var(--text);
+  margin-left: 4px;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+.muted { color: var(--muted); padding: 4px; font-size: 11px; }
+.error { color: var(--error); padding: 4px; font-size: 11px; }

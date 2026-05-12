@@ -1,0 +1,62 @@
+.mascot {
+  font-size: 14px;
+  line-height: 1;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4));
+  transition: filter 300ms ease;
+  flex-shrink: 0;
+}
+
+/* sleeping — leve respiração */
+.mascot-state-sleeping {
+  animation: mascot-breathe 3s ease-in-out infinite;
+  opacity: 0.7;
+}
+@keyframes mascot-breathe {
+  0%, 100% { transform: scale(1);    }
+  50%      { transform: scale(1.06); }
+}
+
+/* watching — varredura lateral, como uma lupa procurando */
+.mascot-state-watching {
+  animation: mascot-scan 2.5s ease-in-out infinite;
+}
+@keyframes mascot-scan {
+  0%, 100% { transform: translateX(0)   rotate(-8deg); }
+  50%      { transform: translateX(2px) rotate(8deg);  }
+}
+
+/* working — bobbing constante */
+.mascot-state-working {
+  animation: mascot-bob 0.9s ease-in-out infinite;
+}
+@keyframes mascot-bob {
+  0%, 100% { transform: translateY(0);    }
+  50%      { transform: translateY(-3px); }
+}
+
+/* alert — tremor leve + brilho laranja */
+.mascot-state-alert {
+  animation: mascot-tremble 0.25s ease-in-out infinite;
+  filter: drop-shadow(0 0 6px rgba(255, 138, 74, 0.7));
+}
+@keyframes mascot-tremble {
+  0%, 100% { transform: translate(0, 0);      }
+  25%      { transform: translate(-1px, 1px); }
+  75%      { transform: translate(1px, -1px); }
+}
+
+/* critical — shake intenso + brilho vermelho pulsante */
+.mascot-state-critical {
+  animation: mascot-shake 0.12s linear infinite,
+             mascot-pulse 0.6s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px rgba(255, 74, 74, 0.9));
+}
+@keyframes mascot-shake {
+  0%, 100% { transform: translate(0, 0)      rotate(0deg);  }
+  25%      { transform: translate(-2px, 1px) rotate(-3deg); }
+  75%      { transform: translate(2px, -1px) rotate(3deg);  }
+}
+@keyframes mascot-pulse {
+  0%, 100% { font-size: 14px; }
+  50%      { font-size: 17px; }
+}
